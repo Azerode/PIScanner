@@ -436,7 +436,7 @@ with a target loop period below 1 ms.
 
 | Tool | Version |
 |------|---------|
-| `pico-sdk` | 2.x (latest stable at time of writing: 2.3.1), as a git submodule in `lib/pico-sdk` |
+| `pico-sdk` | 2.3.1 (pinned). Uses `PICO_SDK_PATH` if set, otherwise CMake downloads it at configure time |
 | CMake | ≥ 3.13 |
 | Arm GNU Toolchain (`arm-none-eabi-gcc`) | ≥ 13 |
 | Ninja or Make | any recent |
@@ -449,8 +449,6 @@ with a target loop period below 1 ms.
 PIScanner/
 ├── CMakeLists.txt
 ├── pico_sdk_import.cmake
-├── lib/
-│   └── pico-sdk/              (git submodule)
 ├── src/
 │   ├── main.c
 │   ├── board_config.h
@@ -474,7 +472,6 @@ PIScanner/
   (`rp2350-riscv`) is a stretch goal.
 - Build commands:
   ```sh
-  git submodule update --init --recursive
   cmake -S . -B build -G Ninja -DPICO_BOARD=pico2_w
   cmake --build build
   ```
@@ -524,7 +521,7 @@ uploads the `.uf2` as an artifact. Host-side unit tests run with CTest.
 | # | Milestone | Deliverable |
 |---|-----------|-------------|
 | M0 | Specification | This document |
-| M1 | Toolchain | CMake project, `pico-sdk` submodule, blink + UART0 log, SWD flashing/debugging with the Debug Probe, CI build |
+| M1 | Toolchain | CMake project, pinned `pico-sdk`, blink + UART0 log, SWD flashing/debugging with the Debug Probe, CI build |
 | M2 | Scanner driver | UART1 link, scan data printed on debug UART |
 | M3 | Command protocol | Trigger/configure scanner from the Pico, CRC, unit tests |
 | M4 | USB output | HID keyboard + CDC composite device, `FR` and `US` layouts, settings in flash |
